@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El mejor patio</title>
+<meta name="description" content="Juego de subastas para dos: decora tu patio pujando contra el otro jugador.">
+<meta name="theme-color" content="#d5ebf3">
+<meta property="og:title" content="El mejor patio">
+<meta property="og:description" content="Dos jugadores, el mismo dinero y un patio vacío. Puja, plántate y decora.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23e8503a' d='M16 3 30 15H2z'/%3E%3Cpath fill='%23fdf8ef' d='M6 15h20v8H6z'/%3E%3Cpath fill='%237cc35a' d='M2 23h28v6H2z'/%3E%3C/svg%3E">
+<link rel="preload" href="fuentes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="modulepreload" href="js/vendor/three.module.min.js">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<header id="marcador" hidden></header>
+<main id="escenario">
+  <canvas id="lienzo" aria-label="Patio en 3D"></canvas>
+  <div id="rotulos"></div>
+  <button id="girar" class="mini" hidden>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.5-5.8M20 3v4.5h-4.5"/></svg>Girar
+  </button>
+</main>
+<section id="panel"></section>
+<div id="aviso" role="status"></div>
+<canvas id="confeti"></canvas>
+<script type="module" src="js/juego.js"></script>
+</body>
+</html>
