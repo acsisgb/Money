@@ -9,7 +9,11 @@ const limitar = (v, a, b) => Math.max(a, Math.min(b, v));
 export class Escena {
   constructor(canvas) {
     this.canvas = canvas;
-    this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true });
+    try { this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true }); }
+    catch { // sin gráficos 3D el juego sigue, solo que sin dibujar el patio
+      this.sin3D = true; const nada = () => 1;
+      this.r = { shadowMap: {}, setPixelRatio: nada, getPixelRatio: nada, setSize: nada, setViewport: nada, setScissor: nada, setScissorTest: nada, setClearColor: nada, render: nada };
+    }
     this.r.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
     this.r.shadowMap.enabled = true; this.r.shadowMap.type = T.PCFShadowMap;
     this.r.setClearColor(0, 0); this.r.setScissorTest(true);

@@ -44,6 +44,7 @@ function pinta(quieto, ...hijos) { panel.classList.toggle('quieto', quieto); pan
 
 const esc = new Escena($('#lienzo'));
 const FOTO = esc.fotos();
+if (esc.sin3D) aviso('Este navegador no puede mostrar el patio en 3D');
 
 // ---------- estado ----------
 let sala = null;      // { code, token, yo }  (yo = 0 si solo mira)
